@@ -29,7 +29,7 @@ DECODE:
 			SUBWF	TEMP,0			;
 			BZ	D_ONE			;
 			MOVLW	0x02			;
-			SUBWF	TEMP,0		;
+			SUBWF	TEMP,0		        ;
 			BZ	D_TWO			;
 			MOVLW	0x03			;
 			SUBWF	TEMP,0			;
