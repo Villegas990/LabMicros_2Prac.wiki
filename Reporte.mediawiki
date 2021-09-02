@@ -62,31 +62,31 @@ La primera parte que desarrollamos fue el contador de 9-0, donde nuestro numero 
 			        MOVWF	PORTD			;
 			        RETURN			;
        D_TWO:
-			MOVLW	b'01101101'		;//2
-			MOVWF	PORTD			;
-			RETURN		;
-D_THREE:
-			MOVLW	b'01111001'		;//3
-			MOVWF	PORTD			;
-			RETURN			;
-D_FOUR:
-			MOVLW	b'00110011'		;//4
-			MOVWF	PORTD			;
-			RETURN			;
-D_FIVE:
-			MOVLW	b'01011011'		;//5
-			MOVWF	PORTD			;
-			RETURN;
-D_SIX:
-			MOVLW	b'01011111'		;//6
-			MOVWF	PORTD			;
-			RETURN			;
-D_SEVEN:
-			MOVLW	b'01110000'		;//7
-			MOVWF	PORTD			;
-			RETURN			;
-D_EIGHT:
-			MOVLW	b'01111111'		;//8
+			       MOVLW	b'01101101'		;//2
+              			MOVWF	PORTD			;
+              			RETURN		;
+       D_THREE:
+	              		MOVLW	b'01111001'		;//3
+			        MOVWF	PORTD			;
+			        RETURN			;
+       D_FOUR:
+	              		MOVLW	b'00110011'		;//4
+	              		MOVWF	PORTD			;
+	              		RETURN			;
+       D_FIVE:
+	              		MOVLW	b'01011011'		;//5
+              			MOVWF	PORTD			;
+              			RETURN;
+       D_SIX:
+              			MOVLW	b'01011111'		;//6
+              			MOVWF	PORTD			;
+              			RETURN			;
+       D_SEVEN:
+              			MOVLW	b'01110000'		;//7
+              			MOVWF	PORTD			;
+              			RETURN			;
+       D_EIGHT:
+       			MOVLW	b'01111111'		;//8
 			MOVWF	PORTD			;
 			RETURN;
 D_NINE:
@@ -102,19 +102,19 @@ TURN_NINE:
 
 Para los delays usamos una lógica de un ciclo usando la instrucción DECFSZ y llamadas a partes del código con GOTO, el ciclo tiene la lógica n*(3*x)*x, ya que cada instrucción dura un microsegundo, ocupamos que se hagan 1000000 de instrucciones para  que dure un segundo por lo que n tendrá el valor de 6 y x el valor de 236; donde se haría 1002528 instrucciones acercándose al segundo. Para visualizar en que velocidad estamos pusimos 5 leds en el puerto C y mandamos un 1 a su respectivo led.
 
-DELAY_1S:
-			MOVLW	b'00100000'
-			MOVWF	PORTC			
-    			MOVLW	d'6'			;
-			MOVWF	TM1			;
-			MOVLW	D'236'			;
-		T3:	MOVWF	TM2			;
-		T2:	MOVWF	TM3			;
-		T1:	DECFSZ	TM3			;
-			GOTO	T1		        ;
-			DECFSZ	TM2			;
-			GOTO	T2			;
-			DECFSZ	TM1			;
-			GOTO	T3			;
-			RETURN				;
+       DELAY_1S:
+              			MOVLW	b'00100000'
+              			MOVWF	PORTC			
+           			MOVLW	d'6'			;
+              			MOVWF	TM1			;
+              			MOVLW	D'236'			;
+              		T3:	MOVWF	TM2			;
+              		T2:	MOVWF	TM3			;
+              		T1:	DECFSZ	TM3			;
+              			GOTO	T1		        ;
+              			DECFSZ	TM2			;
+              			GOTO	T2			;
+              			DECFSZ	TM1			;
+              			GOTO	T3			;
+              			RETURN				;
 
