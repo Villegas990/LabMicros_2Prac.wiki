@@ -14,8 +14,7 @@ Material
 
 Desarrollo
 La primera parte que desarrollamos fue el contador de 9-0, donde nuestro numero esta guardado en la variable TEMP. En cuyo caso que nuestro numero ya sea 0, este se ira a la subrutina TURN_NINE donde tomara el valor de 10; teniendo TEMP un valor diferente a 0 este se restara para que sea decodificado y una vez decodificado ser mandara a nuestro display los números del 9 al 0.
-
-BASE:
+       BASE:
 			MOVF	TEMP,W			;
 			BZ	TURN_NINE 		;
 			DECF	TEMP			;
@@ -99,6 +98,7 @@ TURN_NINE:
 			MOVLW	d'10'			;
 			MOVWF	TEMP			;
 			GOTO	BASE			;
+
 
 Para los delays usamos una lógica de un ciclo usando la instrucción DECFSZ y llamadas a partes del código con GOTO, el ciclo tiene la lógica n*(3*x)*x, ya que cada instrucción dura un microsegundo, ocupamos que se hagan 1000000 de instrucciones para  que dure un segundo por lo que n tendrá el valor de 6 y x el valor de 236; donde se haría 1002528 instrucciones acercándose al segundo. Para visualizar en que velocidad estamos pusimos 5 leds en el puerto C y mandamos un 1 a su respectivo led.
 
