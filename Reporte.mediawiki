@@ -248,4 +248,9 @@ Por ultimo modificamos nuestra base; usando la instruccion BTSFC checamos que cu
 Preguntas y resultados
 
 1.  ¿Generaste los retrasos de forma individual?  ¿Qué harías si tuvieras que hacer 100 diferentes retrasos?
-Si pudimos generar los retrasos de forma indivual, por lo que si tuviéramos que implementar 100 diferentes retrasos no tendríamos ningun problema ya que nuestra IDX puede llegar a tener un valor aun mayor que 100; y solo tendríamos que crear las subrutinas correspondientes. 
+Si pudimos generar los retrasos de forma indivual, por lo que si tuviéramos que implementar 100 diferentes retrasos no tendríamos ningún problema ya que nuestra IDX puede llegar a tener un valor aun mayor que 100; y solo tendríamos que crear las subrutinas correspondientes. 
+
+2. Un problema que tuvimos es la hora de implementar la practica en físico; nuestro cristal de 4Mhz estaba descompuesto, por lo que tuvimos que usar un cristal interno del microcontralador y los delays son mas lentos.
+
+Video de la implementacion fisica. 
+https://www.youtube.com/watch?v=aPtAVMhDwII
