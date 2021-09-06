@@ -16,9 +16,9 @@ Desarrollo
 La primera parte que desarrollamos fue el contador de 9-0, donde nuestro numero esta guardado en la variable TEMP. En cuyo caso que nuestro numero ya sea 0, este se ira a la subrutina TURN_NINE donde tomara el valor de 10; teniendo TEMP un valor diferente a 0 este se restara para que sea decodificado y una vez decodificado ser mandara a nuestro display los números del 9 al 0.
        BASE:
               			MOVF	TEMP,W			;
-		              	BZ	TURN_NINE 		;
-			        DECF	TEMP			;
-			        CALL	DECODE			;
+              			BZ	TURN_NINE 		;
+              			DECF	TEMP			;
+              			CALL	DECODE			;
 
        DECODE:
 	              		MOVLW	0x00			;
