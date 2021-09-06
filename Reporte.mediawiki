@@ -119,6 +119,7 @@ Para los delays usamos una lógica de un ciclo usando la instrucción DECFSZ y l
               			RETURN				;
 
 Una vez teniendo el delay de un segundo lo único que se hacia es que se implementaba la mismo logica de codigo, solo cambiamos nuestra n y x para que nos del valor correcto. En el caso del delay de 5 segundos solo cambiamos el valor de n a '30' y x que3da en 236, para que sea hagan 5 veces mas instrucciones por lo que duraría 5 veces mas el segundo, dándonos los 5 segundos. 
+
              	DELAY_5S:
              			MOVLW	b'01000000'
              			MOVWF	PORTC
@@ -137,6 +138,7 @@ Una vez teniendo el delay de un segundo lo único que se hacia es que se impleme
              			MOVWF	PORTC			
              			RETURN				;
 Para el delay de 10 segundos, ocupamos que sea el doble de 5 segundos por que n valdrá 60, x se mantiene en 236.
+
              	DELAY_10S:
              			MOVLW	b'10000000'
              			MOVWF	PORTC			
@@ -153,6 +155,7 @@ Para el delay de 10 segundos, ocupamos que sea el doble de 5 segundos por que n 
              			GOTO	T310			;
              			RETURN				;
 Para los delays pequeños, en el caso del delay de .5 segundos; usamos la logica de los delays anteriores. Por lo que si queremos la mitad del tiempo nuestra n tendra la mitad del valor que tiene en el delay de un segundo; en este caso n vale 3 y x aun se mantiene en 236.
+
              	DELAY_500mS:
              			MOVLW	b'00000010'
              			MOVWF	PORTC
@@ -168,4 +171,81 @@ Para los delays pequeños, en el caso del delay de .5 segundos; usamos la logica
              			DECFSZ	TM1			;
              			GOTO	T305			;
              			RETURN				;
-En el caso del delay de .1 segundos, para evitar de
+En el caso del delay de .1 segundos, si seguíamos la misma lógica que los delays anteriores, n valdría .6 y x valdría 236; pero para evitar usar números decimales n lo dejamos el valor de 6 y despejando nos da que x debe valer 75 para que el delay tarde .1 segundos.
+ 
+             DELAY_100mS:
+             			MOVLW	b'00000001'
+             			MOVWF	PORTC	
+             			MOVLW	d'6'			;
+             			MOVWF	TM1			;
+             			MOVLW	D'75'			;
+             		T301:	MOVWF	TM2			;
+             		T201:	MOVWF	TM3			;
+             		T101:	DECFSZ	TM3			;
+             			GOTO	T101		        ;
+             			DECFSZ	TM2			;
+             			GOTO	T201			;
+             			DECFSZ	TM1			;
+             			GOTO	T301			;
+             			RETURN				;
+
+Para poder cambiar de velocidad, creamos una variable llamada IDX, IDX tomara valores del 0 al 4, para la velocidad mas rápida (la de .1 segundos) IDX tomara el valor de 0; y mientras se incremente IDX mas se incrementara el tiempo de espera. Por ende; nuestra velocidad mas lenta IDX tendrá el valor de 4. 
+
+El reto que tuvimos fue el de evitar que IDX tuviera un valor mayor a 4 y menor a 0; por que lo que creamos dos subrutinas; una para subir la velocidad y otra para bajarla; para la subrutina DEC_VEL; IDX no puede pasar de 4 por lo que mandamos un 4 a W y restamos ese 4 a IDX; de esta manera podemos usar la instrucción BZ que nos mandara a la subrutina INC_VEL evitando así que nuestro IDX sea mayor a 4; en caso de  no tener un 4 nuestra IDX podrá aumentar en caso de estar presionado el botón. 
+             			
+             	DEC_VEL:
+             			MOVLW	0x04
+             			SUBWF	IDX,0
+             			BZ	INC_VEL
+             			BTFSC	PORTB,RB7
+             			INCF	IDX
+             			RETURN
+
+En caso de la subrutina INC_VEL; usamos la misma lógica solo mandando un 0 ahora a w para evitar que IDX tenga un valor menor a 0. 
+
+             	INC_VEL:
+             			MOVLW	0x00
+             			SUBWF	IDX,0
+             			BZ	DEC_VEL
+             			BTFSC	PORTB,RB6
+             			DECF	IDX
+             			RETURN
+
+Una vez teniendo nuestras subrutinas que cambiaran el valor de nuestra IDX, creamos la subrutina con la que IDX llamara al delay que queramos implementar; para esto decidimos usar la instruccion BZ para que mandar a llamar el delay dependiendo del valor de IDX.
+
+             VEL_TABLE:
+             			MOVLW	0x00
+             			SUBWF	IDX,0
+             			BZ	DELAY_100mS
+             			MOVLW	0x01
+             			SUBWF	IDX,0
+             			BZ	DELAY_500mS
+             			MOVLW	0x02
+             			SUBWF	IDX,0
+             			BZ	DELAY_1S
+             			MOVLW	0x03
+             			SUBWF	IDX,0
+             			BZ	DELAY_5S
+             			MOVLW	0x04
+             			SUBWF	IDX,0
+             			BZ	DELAY_10S
+             			RETURN
+
+Por ultimo modificamos nuestra base; usando la instruccion BTSFC checamos que cuando nuestros botones en RB7(para decrementar la velocidad) y en RB6(Para aumentar la velocidad); llamen a sus respectivas subrutinas que les permite modificar el valor de IDX y asi llamar a la subrtuina VEL_TABLE para que se implemente el delay correcta antes de que nuestro display cambie de numero. 
+
+             BASE:
+             			MOVF	TEMP,W			;
+             			BZ	TURN_NINE 		;
+             			DECF	TEMP			;
+             			BTFSC	PORTB,RB7
+             			CALL	DEC_VEL			
+             			BTFSC	PORTB,RB6
+             			CALL	INC_VEL
+             			CALL	VEL_TABLE		
+             			CALL	DECODE			;
+             			GOTO 	BASE			;infinite loop
+
+Preguntas y resultados
+
+1.  ¿Generaste los retrasos de forma individual?  ¿Qué harías si tuvieras que hacer 100 diferentes retrasos?
+Si pudimos generar los retrasos de forma indivual, por lo que si tuviéramos que implementar 100 diferentes retrasos no tendríamos ningun problema ya que nuestra IDX puede llegar a tener un valor aun mayor que 100; y solo tendríamos que crear las subrutinas correspondientes. 
