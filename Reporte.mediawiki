@@ -118,3 +118,54 @@ Para los delays usamos una lógica de un ciclo usando la instrucción DECFSZ y l
               			GOTO	T3			;
               			RETURN				;
 
+Una vez teniendo el delay de un segundo lo único que se hacia es que se implementaba la mismo logica de codigo, solo cambiamos nuestra n y x para que nos del valor correcto. En el caso del delay de 5 segundos solo cambiamos el valor de n a '30' y x que3da en 236, para que sea hagan 5 veces mas instrucciones por lo que duraría 5 veces mas el segundo, dándonos los 5 segundos. 
+             	DELAY_5S:
+             			MOVLW	b'01000000'
+             			MOVWF	PORTC
+             			MOVLW	d'30'			;
+             			MOVWF	TM1			;
+             			MOVLW	D'236'			;
+             		T35:	MOVWF	TM2			;
+             		T25:	MOVWF	TM3			;
+             		T15:	DECFSZ	TM3			;
+             			GOTO	T15		        ;
+             			DECFSZ	TM2			;
+             			GOTO	T25			;
+             			DECFSZ	TM1			;
+             			GOTO	T35			;
+             			MOVLW	b'00000000'
+             			MOVWF	PORTC			
+             			RETURN				;
+Para el delay de 10 segundos, ocupamos que sea el doble de 5 segundos por que n valdrá 60, x se mantiene en 236.
+             	DELAY_10S:
+             			MOVLW	b'10000000'
+             			MOVWF	PORTC			
+             			MOVLW	d'60'			;
+             			MOVWF	TM1			;
+             			MOVLW	D'236'			;
+             		T310:	MOVWF	TM2			;
+             		T210:	MOVWF	TM3			;
+             		T110:	DECFSZ	TM3			;
+             			GOTO	T110		        ;
+             			DECFSZ	TM2			;
+             			GOTO	T210			;
+             			DECFSZ	TM1			;
+             			GOTO	T310			;
+             			RETURN				;
+Para los delays pequeños, en el caso del delay de .5 segundos; usamos la logica de los delays anteriores. Por lo que si queremos la mitad del tiempo nuestra n tendra la mitad del valor que tiene en el delay de un segundo; en este caso n vale 3 y x aun se mantiene en 236.
+             	DELAY_500mS:
+             			MOVLW	b'00000010'
+             			MOVWF	PORTC
+             			MOVLW	d'3'			;
+             			MOVWF	TM1			;
+             			MOVLW	D'236'			;
+             		T305:	MOVWF	TM2			;
+             		T205:	MOVWF	TM3			;
+             		T105:	DECFSZ	TM3			;
+             			GOTO	T105		        ;
+             			DECFSZ	TM2	    		;
+             			GOTO	T205			;
+             			DECFSZ	TM1			;
+             			GOTO	T305			;
+             			RETURN				;
+En el caso del delay de .1 segundos, para evitar de
